@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giovanni Belval | AI Engineer & Researcher</title>
+    <style>
+        :root {
+            --primary: #2563eb; /* Academic Blue */
+            --secondary: #1e293b; /* Dark Slate */
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --accent: #0f172a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background: var(--card-bg);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 800px;
+            margin: 60px auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .profile-img-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            border: 4px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .social-links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .social-links a:hover {
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        /* --- Cards & Grids --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .role {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .card li {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        /* --- Research Specific --- */
+        .research-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .research-link:after {
+            content: " →";
+        }
+
+        /* --- Featured Project (nl2sh) --- */
+        .featured-project {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+        }
+
+        .featured-project h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .featured-project .badge-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .featured-project p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #3b82f6;
+        }
+
+        /* --- Skills --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">GIOVANNI BELVAL</a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#industry">Industry</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / About -->
+    <section id="about" class="hero">
+        <div class="profile-img-placeholder">
+            <img src="./main_img.jpeg" alt="Giovanni Belval" style="width: 100%; height: 100%; object-fit: cover;">
+            
+        </div>
+        <h1>Giovanni Belval</h1>
+        <h2>MSc Machine Learning (MILA) | AI Engineer</h2>
+        <p>
+            Bridging the gap between theoretical physics/CS and applied AI. 
+            Passionate about building intelligent applications, scalable MLOps pipelines, 
+            and memory-efficient Language Models.
+        </p>
+        <div class="social-links">
+            <a href="mailto:Giovanni.belval@icloud.com">Email</a>
+            <a href="https://www.linkedin.com/in/giovanni-belval-71551a169/" target="_blank">LinkedIn</a>
+            <a href="https://github.com/BelG13" target="_blank">GitHub</a>
+        </div>
+    </section>
+
+    <!-- Open Source Spotlight -->
+    <section id="projects">
+        <h2 class="section-title">Open Source Spotlight</h2>
+        
+        <div class="featured-project">
+            <div class="card-header">
+                <h3>nl2sh</h3>
+                <span class="date" style="background:rgba(255,255,255,0.1); color: white;">Beta Available</span>
+            </div>
+            <div class="badge-container">
+                <span class="badge">Small Language Model</span>
+                <span class="badge">Privacy First</span>
+                <span class="badge">Fine-tuning</span>
+            </div>
+            <p>
+                A fast, private, and lightweight small language model designed to convert natural language instructions into Bash terminal commands. 
+                Fine-tuned on Qwen 2.5 0.6B to run locally with minimal resources, enabling instant inference without external APIs.
+            </p>
+            <a href="https://github.com/BelG13/nl2sh" target="_blank" class="btn">View on GitHub</a>
+        </div>
+    </section>
+
+    <!-- Industry Experience -->
+    <section id="industry">
+        <h2 class="section-title">Industry Experience</h2>
+        <div class="grid">
+            
+            <!-- Tecsys -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Tecsys</h3>
+                    <span class="date">Ongoing</span>
+                </div>
+                <span class="role">AI Engineer</span>
+                <ul>
+                    <li>Built an AI agent monitoring warehouse operations, improving fulfillment responsiveness by 17%.</li>
+                    <li>Designed an LLM-as-a-judge evaluation pipeline to benchmark agent reliability and reduce hallucinations.</li>
+                    <li>Fine-tuned a YOLO model for barcode detection, cutting manual lookup time by 32%.</li>
+                </ul>
+            </article>
+
+            <!-- Desjardins -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Desjardins</h3>
+                    <span class="date">Sep 2024 - Mar 2025</span>
+                </div>
+                <span class="role">AI/ML Intern</span>
+                <ul>
+                    <li>Built a data synthesis pipeline for generating realistic documents using fine-tuned LLMs while preserving privacy.</li>
+                    <li>Implemented memory-efficient inference and deployed scalable Vertex AI endpoints on GCP.</li>
+                </ul>
+            </article>
+
+            <!-- Intact -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Intact Insurance</h3>
+                    <span class="date">May 2024 - Aug 2024</span>
+                </div>
+                <span class="role">Data Scientist Intern</span>
+                <ul>
+                    <li>Developed a "super learner" stacking ensemble model (93% accuracy) for vehicle total loss prediction.</li>
+                    <li>Packaged the algorithm into a reusable internal AutoML library.</li>
+                </ul>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Academic Research (MILA) -->
+    <section id="research">
+        <h2 class="section-title">MILA Research Projects</h2>
+        <p style="margin-bottom: 20px; color: var(--text-light);">
+            Selected coursework and mini-research projects completed during my Master's at the Quebec Institute of Machine Learning (Mila).
+        </p>
+        <div class="grid">
+            
+            <!-- NLP Project -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Deep Learning for NLP</h3>
+                    <span class="date">MSc Coursework</span>
+                </div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                    Investigation of Multi agent debate performances.
+                </p>
+                <!-- Placeholder PDF link -->
+                <a href="./nlp.pdf" target="_blank" class="research-link">Read Paper (PDF)</a>
+            </article>
+
+            <!-- RL Project -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Reinforcement Learning</h3>
+                    <span class="date">MSc Coursework</span>
+                </div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                    Generated key robot motion sequences using an open-source video-generation model,
+                    enabling their downstream use as policy inputs for robotic control.
+                </p>
+                <!-- Placeholder PDF link -->
+                <a href="./rl.pdf" target="_blank" class="research-link">Read Paper (PDF)</a>
+            </article>
+
+            <!-- PGM Project -->
+            <article class="card">
+                <div class="card-header">
+                    <h3>Probabilistic Graphical Models</h3>
+                    <span class="date">MSc Coursework</span>
+                </div>
+                <p style="font-size: 0.9rem; margin-bottom: 10px;">
+                    Worked on a novel hierarchical Hidden Markov Model architecture that is highly parallelizable for high speed and accuracy,
+                    significantly outperforming standard Markov chain approaches.
+                </p>
+                <!-- Placeholder PDF link -->
+                <a href="./pgm.pdf" target="_blank" class="research-link">Read Paper (PDF)</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">PyTorch</span>
+            <span class="skill-tag">LangChain</span>
+            <span class="skill-tag">vLLM</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">GCP / Vertex AI</span>
+            <span class="skill-tag">AWS</span>
+            <span class="skill-tag">SQL</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">FastAPI</span>
+            <span class="skill-tag">MLflow</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Giovanni Belval. Built with code & coffee in Montreal.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling script
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
